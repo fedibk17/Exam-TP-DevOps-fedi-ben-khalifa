@@ -18,7 +18,7 @@ public class ProjectsApiTests : IClassFixture<WebApplicationFactory<Program>>
     public async Task Get_Health_ReturnsOkAndHealthy()
     {
         // TODO 1 : Ajouter le paramètre manquant 
-        var response = await _client.GetAsync("api/tasks/health");
+        var response = await _client.GetAsync("/health");
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 
@@ -26,7 +26,7 @@ public class ProjectsApiTests : IClassFixture<WebApplicationFactory<Program>>
     public async Task Get_AllTasks_ReturnsSuccess()
     {
         // TODO 2 : Ajouter le paramètre manquant 
-        var response = await _client.GetAsync("api/tasks");
+        var response = await _client.GetAsync("api/tasks/all");
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 
@@ -35,7 +35,7 @@ public class ProjectsApiTests : IClassFixture<WebApplicationFactory<Program>>
     {
         var taskToCreate = new TaskItem(0, "Setup CI Pipeline", "To Do", "Urgent");
         // TODO 3 : Ajouter le paramètre manquant 
-        var postResponse = await _client.PostAsJsonAsync("api/tasks", taskToCreate);
+        var postResponse = await _client.PostAsJsonAsync("api/tasks/create", taskToCreate);
         var createdTask = await postResponse.Content.ReadFromJsonAsync<TaskItem>();
         var response = await _client.GetAsync($"/api/tasks/{createdTask.Id}");
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
@@ -61,7 +61,7 @@ public class ProjectsApiTests : IClassFixture<WebApplicationFactory<Program>>
     {
         var taskToCreate = new TaskItem(0, "Write Integration Tests", "In Progress", "High");
         // TODO 5 : Ajouter le paramètre manquant 
-        var response = await _client.PostAsJsonAsync("api/tasks", taskToCreate);
+        var response = await _client.PostAsJsonAsync("api/tasks/create", taskToCreate);
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         Assert.NotNull(response.Headers.Location);
         var createdTask = await response.Content.ReadFromJsonAsync<TaskItem>();
