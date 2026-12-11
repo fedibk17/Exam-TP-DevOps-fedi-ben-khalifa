@@ -45,9 +45,9 @@ jobs:
       - name: Login to Docker Hub
         uses: docker/login-action@v3
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          username: ${{ secrets.DH_USERNAME }}
           # TODO 7 : A compléter
-          password: ${{ secrets.DOCKERHUB_PASSWORD }}
+          password: ${{ secrets.DH_PASSWORD }}
 
       - name: Build and Push Docker image
         uses: docker/build-push-action@v5
