@@ -47,7 +47,7 @@ jobs:
         with:
           username: ${{ secrets.DH_USERNAME }}
           # TODO 7 : A compléter
-          password: ${{ secrets.DH_PASSWORD }}
+          password: ${{ secrets.DH_TOKEN }}
 
       - name: Build and Push Docker image
         uses: docker/build-push-action@v5
